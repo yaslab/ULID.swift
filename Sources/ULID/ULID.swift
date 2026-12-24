@@ -32,7 +32,9 @@ public struct ULID: Hashable, Equatable, Comparable, CustomStringConvertible, Se
 
     /// Create a ULID from a string.
     public init?(ulidString string: String) {
-        guard string.utf8.count == 26, let data = Data(base32Encoded: "000000" + string) else {
+        // The base32 decoder strips trailing "=" padding, which would leave
+        // fewer than 20 bytes: such a string is not a ULID.
+        guard string.utf8.count == 26, let data = Data(base32Encoded: "000000" + string), data.count == 20 else {
             return nil
         }
         withUnsafeMutableBytes(of: &ulid) {

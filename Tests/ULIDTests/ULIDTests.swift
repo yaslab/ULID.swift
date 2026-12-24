@@ -119,6 +119,13 @@ struct ULIDTests {
         #expect(expected == actual.ulidString)
     }
 
+    @Test func testParseULIDStringPadding() {
+        // Base32 padding is not part of a ULID string.
+        #expect(ULID(ulidString: "01D0YHEWR9WMPY4NNTPK1MR1T=") == nil)
+        #expect(ULID(ulidString: "01D0YHEWR9================") == nil)
+        #expect(ULID(ulidString: "0000000000000000000000000=") == nil)
+    }
+
     @Test func testParseULIDStringError() {
         let zero = ""
 
